@@ -167,11 +167,8 @@ export default function PortfolioWork() {
                       loop
                       playsInline
                       preload="metadata"
-                      poster={
-                        video.includes("AVANTIKA EVENT(SHADI)")
-                          ? "/thumbnails/emcee2.jpg"
-                          : undefined
-                      }
+                     poster={undefined}
+                      
                       className="
                         w-[160px]
                         md:w-[190px]
