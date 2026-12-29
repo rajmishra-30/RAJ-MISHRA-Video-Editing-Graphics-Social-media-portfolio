@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -9,7 +10,6 @@ export default function Showreel() {
 
   return (
     <section id="showreel" className="pt-0 md:pt-2 pb-6 md:pb-8 px-4 bg-black -mt-20 md:mt-0">
-
       <div className="max-w-5xl mx-auto">
 
         {/* HEADER */}
@@ -27,7 +27,7 @@ export default function Showreel() {
           </h2>
         </motion.div>
 
-        {/* VIDEO */}
+        {/* AUTOPLAY SHOWREEL */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -35,12 +35,12 @@ export default function Showreel() {
         >
           <video
             className="w-full h-full object-cover"
-            src="https://d3gm94gqgc6zff.cloudfront.net/showreel.mp4"
+            src="/videos/showreel.mp4"
             autoPlay
             muted
-            loop
+            loop  
             playsInline
-            preload="metadata"
+            preload="auto"
           />
 
           <div
@@ -48,14 +48,12 @@ export default function Showreel() {
             className="absolute inset-0 cursor-pointer"
           />
         </motion.div>
-
       </div>
 
-      {/* FULLSCREEN MODAL */}
+      {/* FULLSCREEN VIDEO WITH SOUND */}
       {open && (
         <div className="fixed inset-0 bg-black/95 flex items-center justify-center z-50">
 
-          {/* CLOSE BUTTON (WEB + MOBILE) */}
           <button
             onClick={() => setOpen(false)}
             className="absolute top-5 right-5 bg-white/10 hover:bg-white/20 p-2 rounded-full z-50"
@@ -63,16 +61,16 @@ export default function Showreel() {
             <X size={22} />
           </button>
 
-          {/* VIDEO */}
           <video
-            src="https://d3gm94gqgc6zff.cloudfront.net/showreel.mp4"
+            src="/videos/showreel.mp4"
             controls
             autoPlay
+            playsInline
+            muted={false}
             className="max-h-[90vh] max-w-[90vw] rounded-lg"
           />
         </div>
       )}
-
     </section>
   );
 }

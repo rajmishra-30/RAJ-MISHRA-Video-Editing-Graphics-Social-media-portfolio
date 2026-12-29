@@ -53,7 +53,7 @@ export default function Covers() {
             >
               <img
                 src={img}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover" 
                 loading="lazy"
               />
             </motion.div>
